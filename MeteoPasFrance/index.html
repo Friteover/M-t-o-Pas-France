@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Weather Map | Pro Visualizer</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="logo">
+            <i data-lucide="cloud-lightning"></i>
+        </div>
+        <div class="menu-items">
+            <button class="menu-btn active" title="Cards"><i data-lucide="layout-grid"></i></button>
+            <button class="menu-btn" title="Map Layers"><i data-lucide="layers"></i></button>
+            <button class="menu-btn" title="Forecast"><i data-lucide="calendar"></i></button>
+            <button class="menu-btn" title="Webcams"><i data-lucide="video"></i></button>
+            <button class="menu-btn" title="Aviation"><i data-lucide="plane"></i></button>
+        </div>
+        <div class="bottom-items">
+            <button class="menu-btn"><i data-lucide="settings"></i></button>
+        </div>
+    </nav>
+
+    <!-- Overlay UI -->
+    <div class="overlay-ui">
+        <header class="top-bar">
+            <div class="search-container">
+                <i data-lucide="search"></i>
+                <input type="text" placeholder="Rechercher un lieu...">
+            </div>
+            <div class="time-display">
+                <span id="local-time">00:00:00</span>
+                <span id="timezone">UTC+1</span>
+            </div>
+        </header>
+
+        <!-- Layer Selector (Right) -->
+        <div class="layer-selector">
+            <button class="layer-btn active" data-layer="wind">
+                <i data-lucide="wind"></i>
+                <span>Vent</span>
+            </button>
+            <button class="layer-btn" data-layer="temp">
+                <i data-lucide="thermometer"></i>
+                <span>Température</span>
+            </button>
+            <button class="layer-btn" data-layer="precip">
+                <i data-lucide="cloud-rain"></i>
+                <span>Pluie</span>
+            </button>
+            <button class="layer-btn" data-layer="clouds">
+                <i data-lucide="cloud"></i>
+                <span>Nuages</span>
+            </button>
+            <button class="layer-btn" data-layer="humidity">
+                <i data-lucide="droplets"></i>
+                <span>Humidité</span>
+            </button>
+        </div>
+
+        <!-- Altitude Selector (Bottom Right) -->
+        <div class="altitude-selector">
+            <div class="alt-label">Altitude</div>
+            <div class="alt-options">
+                <button class="alt-btn active">Surface</button>
+                <button class="alt-btn">100m</button>
+                <button class="alt-btn">500m</button>
+                <button class="alt-btn">2km</button>
+            </div>
+        </div>
+
+        <!-- Timeline (Bottom) -->
+        <footer class="timeline-container">
+            <div class="timeline-controls">
+                <button class="play-btn"><i data-lucide="play"></i></button>
+                <div class="timeline-track">
+                    <div class="timeline-handle"></div>
+                    <div class="timeline-labels">
+                        <span>Maintenant</span>
+                        <span>Lun</span>
+                        <span>Mar</span>
+                        <span>Mer</span>
+                        <span>Jeu</span>
+                        <span>Ven</span>
+                        <span>Sam</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
